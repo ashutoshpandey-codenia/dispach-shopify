@@ -1,0 +1,40 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "f4ee8d7cd0e6175725d11ac850392dc8"
+name = "Dispatch Logistics Connector"
+application_url = "https://approach-requires-republic-creek.trycloudflare.com"   # DEV: CLI isse override karta hai; PROD me apni live URL set karein
+embedded = true
+handle = "dispatch-logistics-connector"
+
+[build]
+include_config_on_deploy = true
+
+[webhooks]
+api_version = "2025-07"
+
+  [[webhooks.subscriptions]]
+  topics = ["app/scopes_update"]
+  uri = "/webhooks/app/scopes_update"
+
+  [[webhooks.subscriptions]]
+  topics = ["app/uninstalled"]
+  uri = "/webhooks/app/uninstalled"
+
+  # Orders webhook — delivery ke liye public tunnel chahiye (localhost par direct deliver nahi hota)
+  [[webhooks.subscriptions]]
+  topics = ["orders/create"]
+  uri = "/webhooks/orders/create"
+
+[access_scopes]
+# Minimal useful scopes for your use-case (orders + fulfillments + products read)
+SCOPES = "read_products,read_orders,read_fulfillments,write_fulfillments,write_products"
+
+[auth]
+# PROD ke liye actual callbacks set karein; DEV me CLI localhost/tunnel URLs manage karta hai
+redirect_urls = [
+  "https://approach-requires-republic-creek.trycloudflare.com/api/auth/callback",
+  "https://approach-requires-republic-creek.trycloudflare.com/api/auth"
+]
+
+[pos]
+embedded = false
